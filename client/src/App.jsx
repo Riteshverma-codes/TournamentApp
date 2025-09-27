@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './App.css'
 import Layout from './layout/Layout'
 import Home from './pages/players/home/Home'
+import BrowseGames from './pages/players/home/BrowseGames'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
           element: (
             <>
             <Home/>
+            <BrowseGames/>
             </>
           )
         },
