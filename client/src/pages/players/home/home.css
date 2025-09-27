@@ -1,0 +1,76 @@
+.mainediv {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mainediv video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.homePage {
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items:center ;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.313rem;
+    transition: all 0.3s ease;
+    background-color: rgba(0, 0, 0, 0.356);
+}
+
+.centerDiv {
+    width: 75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 71.004rem;
+    color: #fff;
+    font-size: 0.88rem;
+    gap: 0.6rem;
+    transition: all 0.3s ease;
+    justify-content: center;
+}
+
+.centerDiv .imagebox {
+    width: 8rem;
+    height: 6rem;
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.313rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.centerDiv h2 {
+    width: 37.5rem;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 2.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    margin-bottom: 0.2rem;
+}
+
+.centerDiv p {
+    width: 35.5rem;
+    color: rgb(255,255,255,1);
+    font-size: 1.1rem;
+    font-family: Poppins, sans-serif, Poppins, sans-serif;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+
+}
