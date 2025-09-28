@@ -67,12 +67,68 @@
     width: 35.5rem;
     color: rgb(255,255,255,1);
     font-size: 1.1rem;
-    font-family: Poppins, sans-serif, Poppins, sans-serif;
     font-weight: 700;
     line-height: 1.5rem;
     text-align: center;
     transition: all 0.3s ease;
-
 }
 
+.becomecontainer{
+    width: 100%;
+    height: 420px;
+    overflow:hidden ;
+    position: relative;
+}
 
+.lblqdn1cm {
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.313rem;
+    transition: all 0.3s ease;
+    justify-content: flex-start;
+}
+.lblqdnvs {
+    width: 37.5rem;
+    height: 14.122rem;
+    padding: 2.2rem;
+    color: #fff;
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+    line-height: 1.313rem;
+    transition: all 0.3s ease;
+}
+._1g5fn6x8w {
+    width: 33.501rem;
+    height: 2.5rem;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 2.5rem;
+    transition: all 0.3s ease;
+}
+.lblqdnim {
+    width: 33.501rem;
+    height: 2.624rem;
+    margin: 0.5rem 0rem 0rem;
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.313rem;
+    transition: all 0.3s ease;
+}
+.ggyfo1rk {
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.313rem;
+    transition: all 0.3s ease;
+}

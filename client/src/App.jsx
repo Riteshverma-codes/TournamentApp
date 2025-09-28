@@ -3,6 +3,8 @@ import './App.css'
 import Layout from './layout/Layout'
 import Home from './pages/players/home/Home'
 import BrowseGames from './pages/players/home/BrowseGames'
+import Ourtournaments from './pages/players/home/Ourtournaments'
+import BecomePlayer from './pages/players/home/BecomePlayer'
 
 function App() {
 
@@ -16,7 +18,9 @@ function App() {
           element: (
             <>
             <Home/>
+            <Ourtournaments/>
             <BrowseGames/>
+            <BecomePlayer/>
             </>
           )
         },
