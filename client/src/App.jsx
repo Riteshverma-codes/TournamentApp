@@ -5,6 +5,7 @@ import Home from './pages/players/home/Home'
 import BrowseGames from './pages/players/home/BrowseGames'
 import Ourtournaments from './pages/players/home/Ourtournaments'
 import BecomePlayer from './pages/players/home/BecomePlayer'
+import Games from './pages/players/games/Games'
 
 function App() {
 
@@ -24,6 +25,10 @@ function App() {
             </>
           )
         },
+        {
+          path:"game",
+          element:<Games/>
+        }
       ]
     }
   ])

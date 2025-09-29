@@ -15,7 +15,7 @@ const Ourtournaments = () => {
                             <img src="/freefire-btl.jpeg" alt="tournament image" className='object-cover hover:scale-105 transition ease-in duration-200' />
                         </div>
                         <div className='flex items-center space-x-2 mt-3'>
-                            <div class="w-12 h-12 rounded-3xl overflow-hidden bg-gray-700"> <img src="/sigmacat.webp" /></div>
+                            <div className="w-12 h-12 rounded-3xl overflow-hidden bg-gray-700"> <img src="/sigmacat.webp" /></div>
                             <div>
                                 <span className='text-[#91A7D4] font-semibold text-[0.8em] uppercase'>Today, 21:30</span>
                                 <h5 className='font-semibold -mt-1'>Quetzali Lakes Small 1vs1</h5>

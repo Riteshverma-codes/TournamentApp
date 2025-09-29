@@ -2,8 +2,14 @@ import React from 'react'
 import { NavLink } from 'react-router-dom'
 import Login from './Login'
 import Signup from './Signup'
-
+import { useAuth } from '../context/useAuth'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from './ui/dropdown-menu'
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
 const Headers = () => {
+
+  const { user, logout } = useAuth();
+
+
   return (
     <header className="h-14 bg-[#171C26] flex items-center justify-between px-6 -ml-17">
       {/* Logo image here */}
@@ -43,10 +49,52 @@ const Headers = () => {
         </nav>
       </div>
       {/* buttons here */}
-      <div className='flex space-x-4'>
-       <Login/>
-       <Signup/>
-      </div>
+      {
+        user ? (
+          <DropdownMenu >
+            <DropdownMenuTrigger asChild className="mr-12">
+              <Avatar className="w-12 h-12 cursor-pointer">
+                <AvatarImage src={user.photoURL || "https://github.com/shadcn.png"} />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="start">
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>
+                  <NavLink to="my-learning"  className=" hover:text-blue-400">
+                    My Matches
+                  </NavLink>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <NavLink to='profile' className=" hover:text-blue-400">
+                    Edit Profile
+                  </NavLink>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer hover:text-blue-400" onClick={logout}>
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+
+              {
+                user.isAdmin === true && (
+                  <>
+                    <DropdownMenuItem>
+                      Dashboard
+                    </DropdownMenuItem>
+                  </>
+                )
+              }
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+          : (
+            <div className='flex space-x-4'>
+              <Login />
+              <Signup />
+            </div>
+          )
+      }
     </header>
   )
 }

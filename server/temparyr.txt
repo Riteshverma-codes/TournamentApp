@@ -189,3 +189,29 @@ function UpdateProfile() {
 }
 
 export default UpdateProfile;
+
+
+
+
+
+
+import { useAuth } from "@/context/useAuth";
+
+const Navbar = () => {
+  const { user, logout } = useAuth();
+
+  return (
+    <nav>
+      {user ? (
+        <>
+          <span>Welcome, {user.username} 👋</span>
+          <button onClick={logout}>Logout</button>
+        </>
+      ) : (
+        <span>Please login</span>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
