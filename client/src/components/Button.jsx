@@ -27,7 +27,7 @@ const Button = (prop) => {
                         ></path>
                     </svg>
                 </div>
-                <p className="-translate-x-45 inline-block text-black z-60" ><span className='text-black'>{prop.title}</span></p>
+                <p className="inline-block text-black z-60" ><span className='text-black'>{prop.title}</span></p>
             </button>
         </div>
 

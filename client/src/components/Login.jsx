@@ -8,8 +8,10 @@ import {
 } from "@/components/ui/dialog"
 import Serverurl from '@/api/Serverurl'
 import { useAuth } from '@/context/useAuth.js';
+import { useNavigate } from 'react-router-dom';
 const Login = () => {
     const { login } = useAuth();
+    const navigate = useNavigate()
 
     const [formData, setFormData] = useState({
         email: "",
@@ -36,7 +38,7 @@ const Login = () => {
                     email: "",
                     password: ""
                 })
-
+                navigate("/")
                 toast("Login Successfully")
             }
             console.log(response)

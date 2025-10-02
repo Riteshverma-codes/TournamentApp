@@ -53,7 +53,6 @@
 }
 
 .centerDiv h2 {
-    width: 37.5rem;
     color: #fff;
     font-size: 2rem;
     font-weight: 700;
@@ -64,7 +63,6 @@
 }
 
 .centerDiv p {
-    width: 35.5rem;
     color: rgb(255,255,255,1);
     font-size: 1.1rem;
     font-weight: 700;
@@ -131,4 +129,21 @@
     font-size: 0.88rem;
     line-height: 1.313rem;
     transition: all 0.3s ease;
+}
+
+/* media queryes */
+@media only screen and (max-width:766px){
+    .lblqdn1cm {
+        position: relative;
+    }
+    .becomecontainer{
+        height: auto;
+    }
+    .lblqdnvs{
+        padding: 1em;
+    }
+    .lblqdnim{
+        width: 60%;
+        height: auto;
+    }
 }

@@ -7,8 +7,10 @@ import {
 } from "@/components/ui/dialog"
 import Serverurl from '@/api/Serverurl';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 const Signup = () => {
+    const navigate = useNavigate()
 
     const [formData, setFormData] = useState({
         username: "",
@@ -50,7 +52,7 @@ const Signup = () => {
                     email: "",
                     password: "",
                 })
-
+                navigate("/")
                 toast("Register Successfully")
             }
             console.log(response)

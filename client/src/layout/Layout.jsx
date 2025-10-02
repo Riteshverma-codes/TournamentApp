@@ -8,16 +8,16 @@ const Layout = () => {
   return (
     <div className="flex h-screen w-full bg-[#0f172a] text-white">
       {/* Sidebar */}
-      <div>
+      <div className="hidden md:flex">
         <SidebarProvider className="w-18">
           <AppSidebar />
         </SidebarProvider>
       </div>
 
       {/* Right Section (Header + Content) */}
-      <div className="flex flex-col flex-1">
+      <div className="flex flex-col flex-1 w-[100%]">
         {/* Header */}
-        <Headers /> 
+          <Headers /> 
         {/* Content */}
         <main className="flex-1 overflow-y-auto">
           <Outlet />

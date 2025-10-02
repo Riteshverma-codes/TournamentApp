@@ -5,6 +5,27 @@ body{
   scroll-behavior: smooth;
 }
 
+/* Scrollbar overall width/height */
+::-webkit-scrollbar {
+  width: 6px; 
+  height: 8px;
+}
+
+
+::-webkit-scrollbar-track {
+  background: #171C26;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #4cafef;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #60759F;
+}
+
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
