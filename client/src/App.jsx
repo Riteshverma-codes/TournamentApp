@@ -6,6 +6,8 @@ import BrowseGames from './pages/players/home/BrowseGames'
 import Ourtournaments from './pages/players/home/Ourtournaments'
 import BecomePlayer from './pages/players/home/BecomePlayer'
 import Games from './pages/players/games/Games'
+import Overview from './pages/players/games/Overview'
+import FullDetails from './pages/players/games/FullDetails'
 
 function App() {
 
@@ -27,7 +29,11 @@ function App() {
         },
         {
           path:"game",
-          element:<Games/>
+          element:<Games/>,
+        },
+        {
+          path:"game/:id",
+          element:<FullDetails/>
         }
       ]
     }

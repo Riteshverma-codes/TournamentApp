@@ -1,8 +1,13 @@
 import React from 'react'
+import HomePage from './HomePage'
+import FileRoute from './FileRoute'
 
 const Games = () => {
   return (
-    <div>Games</div>
+    <>
+      <HomePage />
+      <FileRoute/>
+    </>
   )
 }
 

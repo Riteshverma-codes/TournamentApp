@@ -14,7 +14,7 @@ const Headers = () => {
 
   return (
     <>
-      <header className="h-14 bg-[#171C26]  items-center justify-between px-6 -ml-17 hidden md:flex">
+      <header className="h-14 bg-[#171C26]  items-center justify-between px-6 -ml-16 hidden md:flex">
         {/* Logo image here */}
         <div className='flex space-x-9 justify-center items-center'>
 

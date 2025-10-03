@@ -9,7 +9,7 @@ const Layout = () => {
     <div className="flex h-screen w-full bg-[#0f172a] text-white">
       {/* Sidebar */}
       <div className="hidden md:flex">
-        <SidebarProvider className="w-18">
+        <SidebarProvider className="w-16">
           <AppSidebar />
         </SidebarProvider>
       </div>
