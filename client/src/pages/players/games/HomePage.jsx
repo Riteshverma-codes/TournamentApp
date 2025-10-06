@@ -10,7 +10,7 @@ const HomePage = () => {
             <div className='flex w-full justify-between items-center z-30 absolute bottom-0  px-6 py-1'>
                 <div className='flex items-center space-x-6 '>
                     <div className="h-50 w-38 space-y-1.5 mt-2 md:flex-col mb-5">
-                        <img src="freefire-btl.jpeg" alt="free fire image" className="w-full h-full object-cover rounded-sm hover:scale-105 transition-all duration-400 ease-in-out cursor-pointer" />
+                        <img src="/freefire-btl.jpeg" alt="free fire image" className="w-full h-full object-cover rounded-sm hover:scale-105 transition-all duration-400 ease-in-out cursor-pointer" />
                     </div>
                     <div>
                         <h2 className='text-5xl font-bold mt-7'>Garena Free Fire</h2>

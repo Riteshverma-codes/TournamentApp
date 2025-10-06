@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 const Tournament = () => {
+  const id = 123212323;
   return (
     <div className='p-1'>
 
@@ -12,7 +13,7 @@ const Tournament = () => {
 
       {/* ongoing tournament application */}
       <div className='w-full flex flex-col gap-2 mt-12'>
-        <Link to={`here i was pass the id`}>
+        <Link to={`${id}`}>
           <div className='flex space-y-1 w-[100%] items-center hover:bg-[#1F2633] p-1 duration-300'>
             <div className='w-[17%] overflow-hidden'>
               <img src="/becomeplayer.png" alt="free fire tounament banner" className='w-full rounded-lg object-cover hover:scale-105 duration-300' />

@@ -6,8 +6,10 @@ import BrowseGames from './pages/players/home/BrowseGames'
 import Ourtournaments from './pages/players/home/Ourtournaments'
 import BecomePlayer from './pages/players/home/BecomePlayer'
 import Games from './pages/players/games/Games'
-import Overview from './pages/players/games/Overview'
 import FullDetails from './pages/players/games/FullDetails'
+import Space from './pages/players/space/Space'
+import About from './pages/aboutus/About'
+import Contact from './pages/players/contact/Contact'
 
 function App() {
 
@@ -20,20 +22,32 @@ function App() {
           path: "/",
           element: (
             <>
-            <Home/>
-            <Ourtournaments/>
-            <BrowseGames/>
-            <BecomePlayer/>
+              <Home />
+              <Ourtournaments />
+              <BrowseGames />
+              <BecomePlayer />
             </>
           )
         },
         {
-          path:"game",
-          element:<Games/>,
+          path: "game",
+          element: <Games />,
         },
         {
-          path:"game/:id",
-          element:<FullDetails/>
+          path: "game/:id",
+          element: <FullDetails />
+        },
+        {
+          path: "space",
+          element: <Space />
+        },
+        {
+          path: "about",
+          element: <About />
+        },
+        {
+          path: "contactus",
+          element: <Contact />
         }
       ]
     }

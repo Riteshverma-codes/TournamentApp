@@ -20,7 +20,7 @@ const Overview = () => {
       {/* ongoing tournament application */}
       <div className='w-full flex md:flex-row flex-col gap-9 mt-12'>
         <div className='flex flex-col space-y-1 w-[30%]'>
-          <div className='w-[100%] h-[86%] overflow-hidden'>
+          <div className='w-[100%] h-[66%] overflow-hidden'>
             <img src="/becomeplayer.png" alt="free fire tounament banner" className='w-full rounded-lg h-full object-cover hover:scale-105 duration-300' />
           </div>
           <div className='w-full'>
