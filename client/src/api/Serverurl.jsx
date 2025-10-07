@@ -1,7 +1,8 @@
 import axios from "axios";
+const apiUrl = import.meta.env.VITE_API_URL
 
 const Serverurl = axios.create({
-    baseURL:"http://localhost:7080/api/ff/user/"
+    baseURL:apiUrl
 });
 
 export default Serverurl;

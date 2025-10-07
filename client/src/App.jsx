@@ -10,6 +10,8 @@ import FullDetails from './pages/players/games/FullDetails'
 import Space from './pages/players/space/Space'
 import About from './pages/aboutus/About'
 import Contact from './pages/players/contact/Contact'
+import DashBoard from './pages/admin/DashBoard'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
 
@@ -48,6 +50,10 @@ function App() {
         {
           path: "contactus",
           element: <Contact />
+        },
+        {
+          path: "dashboard",
+          element: <ProtectedRoute adminOnly>  <DashBoard /> </ProtectedRoute>
         }
       ]
     }

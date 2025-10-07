@@ -10,8 +10,6 @@ const register = async (req, res) => {
   try {
     const { username, password, email } = req.body;
     let profilephoto = req.file;
-    console.log("📂 req.body =>", req.body);
-    console.log("📸 req.file =>", req.file);
 
     if (!username || !password || !email) {
       return res.status(400).json({ message: "Please provide all details" });
@@ -38,7 +36,7 @@ const register = async (req, res) => {
       fs.unlinkSync(profilephoto.path);
     }
 
-    // n create user
+    // create user
     const user = new User({
       username,
       password: hashedPassword,
@@ -127,7 +125,7 @@ const updateProfile = async (req, res) => {
 
     // upload a new iamge
     if (profilephoto) {
-      const cloudResponse = await uploadMedia(profilePhoto.path);
+      const cloudResponse = await uploadMedia(profilephoto.path);
       photoURL = cloudResponse.secure_url;
       publicId = cloudResponse.public_id;
     }

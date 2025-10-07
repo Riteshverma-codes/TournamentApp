@@ -1,5 +1,5 @@
 import React from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import Login from './Login'
 import Signup from './Signup'
 import { useAuth } from '../context/useAuth'
@@ -84,9 +84,11 @@ const Headers = () => {
                 {
                   user.isAdmin === true && (
                     <>
+                    <Link to="dashboard">
                       <DropdownMenuItem>
                         Dashboard
                       </DropdownMenuItem>
+                    </Link>
                     </>
                   )
                 }

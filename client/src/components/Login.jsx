@@ -29,7 +29,7 @@ const Login = () => {
         e.preventDefault()
 
         try {
-            const response = await Serverurl.post("login", formData);
+            const response = await Serverurl.post("/api/ff/user/login", formData);
             if (response.status == 200) {
 
                 const { jwtToken, userExit } = response.data;

@@ -43,7 +43,7 @@ const Signup = () => {
         fd.append("profilephoto", profilephoto);
 
         try {
-            const response = await Serverurl.post("register", fd, {
+            const response = await Serverurl.post("/api/ff/user/register", fd, {
                 headers: { "Content-Type": "multipart/form-data" },
             });
             if (response.status == 201) {
