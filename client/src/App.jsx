@@ -12,6 +12,10 @@ import About from './pages/aboutus/About'
 import Contact from './pages/players/contact/Contact'
 import DashBoard from './pages/admin/DashBoard'
 import ProtectedRoute from './components/ProtectedRoute'
+import Users from './pages/admin/Users'
+import CreateRoom from './pages/admin/CreateRoom'
+import Setting from './pages/admin/Setting'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
 
@@ -51,11 +55,28 @@ function App() {
           path: "contactus",
           element: <Contact />
         },
+      ]
+    },
+    {
+      path: "dashboard",
+      element: <ProtectedRoute adminOnly>  <DashBoard /> </ProtectedRoute>,
+      children: [
         {
-          path: "dashboard",
-          element: <ProtectedRoute adminOnly>  <DashBoard /> </ProtectedRoute>
+          path: "users",
+          element: <Users />
+        },
+        {
+          path: "room",
+          element: <CreateRoom />
+        },
+        {
+          path: "settings",
+          element: <Setting />
         }
       ]
+    },{
+      path:"*",
+      element:<NotFoundPage/>
     }
   ])
 

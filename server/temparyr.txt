@@ -29,3 +29,34 @@ export default App;
 
 
    <input type="datetime-local" name="" id="" />
+
+
+
+   
+bannerURL
+: 
+"https://res.cloudinary.com/dbxbs49jp/image/upload/v1759820614/mmypskygmjjlbohaswbg.png"
+matchtime
+: 
+"12:30"
+playersize
+: 
+"1v1"
+publicId
+: 
+"mmypskygmjjlbohaswbg"
+roomname
+: 
+"test room"
+slots
+: 
+"12"
+winprice
+: 
+"200"
+__v
+: 
+0
+_id
+: 
+"68e4bb47a845268e0008087c"

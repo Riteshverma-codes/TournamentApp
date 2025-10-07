@@ -1,9 +1,55 @@
-import React from 'react'
+import React, { useState } from "react";
+import { Link, Outlet } from "react-router-dom";
+import { FaHome, FaUsers, FaChartPie, FaCog, FaSignOutAlt } from "react-icons/fa";
+import Headers from "@/components/Headers";
 
 const DashBoard = () => {
-  return (
-    <div>DashBoard</div>
-  )
-}
+  const [active, setActive] = useState("dashboard");
 
-export default DashBoard
+  const menuItems = [
+    { name: "Dashboard", icon: <FaHome />, path: "/dashboard" },
+    { name: "Users", icon: <FaUsers />, path: "/dashboard/users" },
+    { name: "Room", icon: <FaChartPie />, path: "/dashboard/room" },
+    { name: "Settings", icon: <FaCog />, path: "/dashboard/settings" },
+  ];
+
+  return (
+    <>
+      <Headers />
+
+      <div className="flex min-h-screen bg-gray-100">
+        {/* Sidebar */}
+        <aside className="w-64 bg-gray-900 text-gray-300 flex flex-col">
+          <div className="p-6 text-2xl font-bold text-white border-b border-gray-700">
+            Admin Panel
+          </div>
+
+          <nav className="flex-1 p-4 space-y-2">
+            {menuItems.map((item) => (
+              <Link to={`${item.path}`}>
+                <button
+                  key={item.name}
+                  onClick={() => setActive(item.path)}
+                  className={`flex items-center w-full px-4 py-3 rounded-lg text-left transition-all duration-200 ${active === item.path
+                    ? "bg-blue-600 text-white"
+                    : "hover:bg-gray-800 hover:text-white"
+                    }`}
+                >
+                  <span className="text-lg mr-3">{item.icon}</span>
+                  <span className="text-base font-medium">{item.name}</span>
+                </button>
+              </Link>
+            ))}
+          </nav>
+        </aside>
+
+        {/* Page content (Dynamic) */}
+        <main className="flex-1 p-4 overflow-y-auto">
+          <Outlet />
+        </main>
+      </div>
+    </>
+  );
+};
+
+export default DashBoard;

@@ -1,3 +1,4 @@
+import Serverurl from "@/api/Serverurl";
 import { createContext, useState, useEffect } from "react";
 import { toast } from "sonner";
 
@@ -6,6 +7,28 @@ export const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token") || null);
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")) || null);
+  const [allroomDetails, setRoomDetails] = useState([]);
+
+
+  // fetch roomDetails here
+  const fetchRoomDetails = async () => {
+    try {
+      const response = await Serverurl.get("/api/ff/admin/getallroom", {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+      const data = await response.data.roomDetails
+      setRoomDetails(data)
+    } catch (error) {
+      console.log("fetch roomdetails", error)
+    }
+  }
+
+  useEffect(() => {
+    fetchRoomDetails()
+  }, [])
+
 
   useEffect(() => {
     if (token) {
@@ -25,7 +48,7 @@ export const AuthProvider = ({ children }) => {
   const login = (jwtToken, userData) => {
     setToken(jwtToken);
     setUser(userData);
-    console.log(jwtToken,userData)
+    console.log(jwtToken, userData)
   };
 
   // logout
@@ -37,9 +60,9 @@ export const AuthProvider = ({ children }) => {
 
     toast("Log out successfully")
   };
-  
+
   return (
-    <AuthContext.Provider value={{ token, user, login, logout }}>
+    <AuthContext.Provider value={{ token, user, login, logout, allroomDetails }}>
       {children}
     </AuthContext.Provider>
   );
