@@ -1,6 +1,6 @@
 import OVButton from '@/components/OVButton';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/useAuth'
+import formatDateTime from '@/lib/FormatDate';
 import React from 'react'
 import { Link } from 'react-router-dom';
 
@@ -28,7 +28,7 @@ const Overview = ({ onClick }) => {
                 <img src={item.bannerURL || "/becomeplayer.png"} alt="free fire tounament banner" className='w-full rounded-lg h-full object-cover hover:scale-105 duration-300' />
               </div>
               <div className='w-[50%]'>
-                <span className=' uppercase text-[#91A7D3]'>{item.matchtime}</span>
+                <span className=' uppercase text-[#91A7D3]'>{formatDateTime(item.matchtime)}</span>
                 <h3 className=' text-2xl mt-1 mb-1 font-bold hover:text-[#16B2CA] duration-300'>{item.roomname}</h3>
                 <span className='text-[#91A7D3] flex justify-between w-57'>India <li>{item.playersize}</li> <li>₹ {item.winprice}</li> <li>{item.slots} slots</li></span>
               </div>
@@ -43,11 +43,11 @@ const Overview = ({ onClick }) => {
           threeRoom.map((items) => (
             <div className='flex flex-col space-y-1 w-[30%]' key={items._id}>
               <Link to={items._id} >
-                <div className='w-[100%] h-[66%] overflow-hidden'>
+                <div className='w-[100%] h-[200px] overflow-hidden'>
                   <img src={items.bannerURL || "/becomeplayer.png"} alt="free fire tounament banner" className='w-full rounded-lg h-full object-cover hover:scale-105 duration-300' />
                 </div>
                 <div className='w-full'>
-                  <span className=' uppercase text-[#91A7D3] text-[0.8rem] font-bold'>{items.matchtime}</span>
+                  <span className=' uppercase text-[#91A7D3] text-[0.8rem] font-bold'>{formatDateTime(items.matchtime)}</span>
                   <h3 className='font-bold hover:text-[#16B2CA] duration-300'>{items.roomname}</h3>
                   <span className='text-[#91A7D3] flex justify-between w-50 text-[0.8rem] font-bold'>India <li>{items.playersize}</li> <li>₹ {items.winprice}</li> <li>{items.slots} slots</li></span>
                 </div>
@@ -57,7 +57,7 @@ const Overview = ({ onClick }) => {
         }
       </div>
 
-      <div className='flex justify-center' >
+      <div className='flex justify-center mt-5' >
         <span onClick={onClick}>
           <OVButton />
         </span>

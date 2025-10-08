@@ -16,6 +16,7 @@ import Users from './pages/admin/Users'
 import CreateRoom from './pages/admin/CreateRoom'
 import Setting from './pages/admin/Setting'
 import NotFoundPage from './pages/NotFoundPage'
+import DashboardHome from './pages/admin/DashboardHome'
 
 function App() {
 
@@ -59,8 +60,14 @@ function App() {
     },
     {
       path: "dashboard",
-      element: <ProtectedRoute adminOnly>  <DashBoard /> </ProtectedRoute>,
+      element: <ProtectedRoute adminOnly>
+        <DashBoard />
+      </ProtectedRoute>,
       children: [
+        {
+          path: "/dashboard",
+          element: <DashboardHome />
+        },
         {
           path: "users",
           element: <Users />
@@ -74,9 +81,9 @@ function App() {
           element: <Setting />
         }
       ]
-    },{
-      path:"*",
-      element:<NotFoundPage/>
+    }, {
+      path: "*",
+      element: <NotFoundPage />
     }
   ])
 

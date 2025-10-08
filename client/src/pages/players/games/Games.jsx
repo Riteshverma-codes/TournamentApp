@@ -5,7 +5,7 @@ import FileRoute from './FileRoute'
 const Games = () => {
   return (
     <>
-      <HomePage />
+      <HomePage/>
       <FileRoute/>
     </>
   )

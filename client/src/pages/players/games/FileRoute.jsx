@@ -26,7 +26,7 @@ const FileRoute = () => {
                 {/* content show there */}
                 <div className='mt-7 mb-2'>
                     {active === "overview" && <Overview onClick={() => setActive("Tournaments")}/>}
-                    {active === "Tournaments" && <Tournament />}
+                    {active === "Tournaments" && <Tournament/>}
                     {active === "winteam" && <WinTeam />}
                 </div>
             </div>

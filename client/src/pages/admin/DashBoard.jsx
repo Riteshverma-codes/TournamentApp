@@ -15,36 +15,39 @@ const DashBoard = () => {
 
   return (
     <>
-      <Headers />
+      <div className="fixed top-0 w-full">
+        <Headers />
+      </div>
 
-      <div className="flex min-h-screen bg-gray-100">
+      <div className="flex min-h-screen bg-gray-100 mt-14">
         {/* Sidebar */}
-        <aside className="w-64 bg-gray-900 text-gray-300 flex flex-col">
-          <div className="p-6 text-2xl font-bold text-white border-b border-gray-700">
-            Admin Panel
-          </div>
+        <div className="w-64">
+          <aside className="w-64 bg-[#0E121B] text-gray-300 flex flex-col fixed h-full">
+            <div className="p-6 text-2xl font-bold text-white border-b border-gray-700">
+              Admin Panel
+            </div>
 
-          <nav className="flex-1 p-4 space-y-2">
-            {menuItems.map((item) => (
-              <Link to={`${item.path}`}>
-                <button
-                  key={item.name}
-                  onClick={() => setActive(item.path)}
-                  className={`flex items-center w-full px-4 py-3 rounded-lg text-left transition-all duration-200 ${active === item.path
-                    ? "bg-blue-600 text-white"
-                    : "hover:bg-gray-800 hover:text-white"
-                    }`}
-                >
-                  <span className="text-lg mr-3">{item.icon}</span>
-                  <span className="text-base font-medium">{item.name}</span>
-                </button>
-              </Link>
-            ))}
-          </nav>
-        </aside>
-
+            <nav className="flex-1 p-4 space-y-2">
+              {menuItems.map((item) => (
+                <Link to={`${item.path}`} key={item.name}>
+                  <button
+                    key={item.name}
+                    onClick={() => setActive(item.path)}
+                    className={`flex items-center w-full px-4 py-3 rounded-lg text-left transition-all duration-200 ${active === item.path
+                      ? "bg-blue-600 text-white"
+                      : "hover:bg-gray-800 hover:text-white"
+                      }`}
+                  >
+                    <span className="text-lg mr-3">{item.icon}</span>
+                    <span className="text-base font-medium">{item.name}</span>
+                  </button>
+                </Link>
+              ))}
+            </nav>
+          </aside>
+        </div>
         {/* Page content (Dynamic) */}
-        <main className="flex-1 p-4 overflow-y-auto">
+        <main className="flex-1 p-4 overflow-y-auto bg-[#0F172A]">
           <Outlet />
         </main>
       </div>
