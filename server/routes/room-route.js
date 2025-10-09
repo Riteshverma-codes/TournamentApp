@@ -6,7 +6,7 @@ const { createroom, getAllRoom, getAllUsers, DeleteUsers, DeleteRoom } = require
 const router = express.Router();
 
 router.route("/createroom").post(roomMiddleware, upload.single("bannerPhoto"), createroom);
-router.route("/getallroom").get(roomMiddleware, getAllRoom);
+router.route("/getallroom").get(getAllRoom);
 router.route("/users").get(roomMiddleware, getAllUsers);
 router.route("/users/:id").delete(roomMiddleware, DeleteUsers);
 router.route("/deleteroom/:id").delete(roomMiddleware, DeleteRoom);
