@@ -28,7 +28,7 @@ app.use("/api/ff/admin", roomRouter);
 
 const PORT = process.env.PORT || 4000;
 ConnectDb().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server running on PORT ${PORT}`);
-  });
+    app.listen(PORT, () => {
+        console.log(`Server running on PORT ${PORT}`);
+    });
 });
