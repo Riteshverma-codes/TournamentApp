@@ -17,9 +17,14 @@ import CreateRoom from './pages/admin/CreateRoom'
 import Setting from './pages/admin/Setting'
 import NotFoundPage from './pages/NotFoundPage'
 import DashboardHome from './pages/admin/DashboardHome'
+import { useEffect } from "react";
+import { initGA } from "./analytics";
 
 function App() {
 
+    useEffect(() => {
+    initGA();
+  }, []);
   const createRouter = createBrowserRouter([
     {
       path: "/",
