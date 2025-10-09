@@ -7,7 +7,7 @@ const Home = () => {
   return (
     <>
       <div className="mainediv">
-        <video src="public/free-fire.mp4" autoPlay muted loop></video>
+        <video src="/Free-Fire.mp4" autoPlay muted loop></video>
         <div className='homePage'>
           <div className="centerDiv">
             <div className="imagebox mb-3">

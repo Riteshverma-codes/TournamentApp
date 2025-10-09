@@ -29,7 +29,7 @@ const Ourtournaments = () => {
                             <Link to={`game/${item._id}`} key={item._id}>
                                 <div className='space-y-2 w-90 h-full cursor-pointer'>
                                     <div className='w-full h-52 overflow-hidden rounded-2xl'>
-                                        <img src={item.bannerURL || "/freefire-btl.jpeg"} alt="tournament image" className='object-cover hover:scale-105 transition ease-in duration-200' />
+                                        <img src={item.bannerURL || "/freefire-btl.jpeg"} alt="tournament image" className='object-cover h-full w-full hover:scale-105 transition ease-in duration-200' />
                                     </div>
                                     <div className='flex items-center space-x-2 mt-3'>
                                         <div className="w-12 h-12 rounded-3xl overflow-hidden bg-gray-700"> <img src="/sigmacat.webp" /></div>
