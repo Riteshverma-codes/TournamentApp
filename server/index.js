@@ -10,41 +10,40 @@ dotenv.config();
 
 const app = express();
 
-// CORS setup
+// CORS setup 
 const allowedOrigins = [
-    process.env.CLIENT_URL
+  process.env.CLIENT_URL,
+  "http://localhost:5173",
 ];
 
-app.use(
-    cors({
-        origin: function (origin, callback) {
-            if (!origin || allowedOrigins.includes(origin)) {
-                callback(null, true);
-            } else {
-                callback(new Error("Not allowed by CORS"));
-            }
-        },
-        methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-        credentials: true,
-    })
-);
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (allowedOrigins.includes(origin)) {
+    res.header("Access-Control-Allow-Origin", origin);
+  }
+  res.header("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,PATCH,OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.header("Access-Control-Allow-Credentials", "true");
 
+  // Handle OPTIONS preflight
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+
+  next();
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 
-// ✅ Routes
+// Routes
 app.use("/api/ff/user", authRouter);
 app.use("/api/ff/admin", roomRouter);
 
-app.get("/", (req, res) => {
-    res.send("Server is running fine 🚀");
-});
-
 const PORT = process.env.PORT || 4000;
 ConnectDb().then(() => {
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
+  app.listen(PORT, () => {
+    console.log(`Server running on PORT ${PORT}`);
+  });
 });
