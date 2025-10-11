@@ -13,7 +13,7 @@ const CreateRoom = () => {
     winprice: "",
   });
 
-  const { allroomDetails,  fetchRoomDetails } = useAuth()
+  const { allroomDetails, setRoomDetails, fetchRoomDetails } = useAuth()
   const [loading, setLoading] = useState(false);
   const token = localStorage.getItem("token");
 
@@ -73,7 +73,7 @@ const CreateRoom = () => {
       await Serverurl.delete(`/api/ff/admin/deleteroom/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      // setRoomDetails((prev) => prev.filter((room) => room._id !== id));
+      setRoomDetails((prev) => prev.filter((room) => room._id !== id));
       toast.success("Room deleted successfully!");
     } catch (error) {
       console.error("Error deleting room", error);

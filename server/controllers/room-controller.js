@@ -87,7 +87,7 @@ const DeleteUsers = async (req, res) => {
 
 const DeleteRoom = async (req, res) => {
     try {
-        await User.findByIdAndDelete(req.params.id);
+        await roomModel.findByIdAndDelete(req.params.id);
 
         res.status(200).json({ message: "Room deleted successfully"})
 
