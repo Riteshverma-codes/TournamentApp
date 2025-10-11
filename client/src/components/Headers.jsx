@@ -105,7 +105,7 @@ const Headers = () => {
       </header>
 
       {/* mobile header */}
-      <div className="flex md:hidden">
+      <div className="flex md:hidden justify-center bg-white items-center pr-3 z-[999]">
         <MobileHeader />
       </div>
     </>

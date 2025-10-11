@@ -4,7 +4,7 @@ import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, 
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { Menu } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import Login from './Login';
@@ -25,12 +25,12 @@ const MobileHeader = () => {
             </div>
             {
                 user ? (<>
-                
-                <SheetTrigger asChild>
-                    <Button size="icon" className="rounded-full hover:bg-gray-300 cursor-pointer" variant="outline">
-                        <Menu className='text-black' />
-                    </Button>
-                </SheetTrigger>
+
+                    <SheetTrigger asChild>
+                        <Button size="icon" className="rounded-full hover:bg-gray-300 cursor-pointer" variant="outline">
+                            <Menu className='text-black' />
+                        </Button>
+                    </SheetTrigger>
                     <DropdownMenu >
                         <SheetContent className="flex flex-col">
                             <SheetHeader className="flex flex-row items-center justify-between mt-2">
@@ -63,9 +63,11 @@ const MobileHeader = () => {
                                 {
                                     user.isAdmin === true && (
                                         <>
-                                            <DropdownMenuItem>
-                                                Dashboard
-                                            </DropdownMenuItem>
+                                            <Link to="dashboard">
+                                                <DropdownMenuItem>
+                                                    Dashboard
+                                                </DropdownMenuItem>
+                                            </Link>
                                         </>
                                     )
                                 }
@@ -99,20 +101,13 @@ const MobileHeader = () => {
                                     }>Contact us</NavLink>
                                 </nav>
                             </div>
-                            {user.isAdmin === true && (
-                                <SheetFooter>
-                                    <SheetClose asChild>
-                                        <Button type="submit">Dahboard</Button>
-                                    </SheetClose>
-                                </SheetFooter>
-                            )}
 
                             <Button className="bg-black text-white hover:bg-gray-200 cursor-pointer  w-full py-6 rounded-none font-bold absolute bottom-0 left-0" onClick={logout}>
                                 Log out
                             </Button>
                         </SheetContent>
                     </DropdownMenu>
-                    </>
+                </>
                 )
                     : (
                         <div className='flex space-x-4'>

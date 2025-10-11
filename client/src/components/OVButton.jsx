@@ -3,7 +3,7 @@ import React from 'react'
 const OVButton = () => {
     return (
         <button
-            className="cursor-pointer group relative bg-white hover:bg-zinc-300 text-black font-semibold text-sm px-6 py-3 rounded-full transition-all duration-200 ease-in-out shadow hover:shadow-lg w-40 h-12"
+            className="cursor-pointer group relative bg-white hover:bg-zinc-300 text-black font-semibold text-sm px-4 py-2 md:px-6 md:py-3 rounded-full transition-all duration-200 ease-in-out shadow hover:shadow-lg md:w-40 md:h-12"
         >
             <div className="relative flex items-center justify-center gap-2">
                 <span className="relative inline-block overflow-hidden">
@@ -25,9 +25,9 @@ const OVButton = () => {
                 >
                     <circle fill="currentColor" r="11" cy="12" cx="12"></circle>
                     <path
-                        stroke-linejoin="round"
-                        stroke-linecap="round"
-                        stroke-width="2"
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                        strokeWidth="2"
                         stroke="white"
                         d="M7.5 16.5L16.5 7.5M16.5 7.5H10.5M16.5 7.5V13.5"
                     ></path>

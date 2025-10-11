@@ -39,9 +39,9 @@ const Users = () => {
   }, []);
 
   return (
-    <div className="flex-1 bg-[#0F172A] min-h-screen p-8">
+    <div className="flex-1 bg-[#0F172A] min-h-screen p-4 md:8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-white">Users Management</h1>
+        <h1 className="md:text-3xl font-bold text-white">Users Management</h1>
         <button
           onClick={fetchUsers}
           className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition"
@@ -51,8 +51,8 @@ const Users = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-white shadow-md rounded-xl overflow-hidden">
-        <table className="min-w-full table-auto">
+      <div className="bg-white shadow-md rounded-xl overflow-x-scroll md:overflow-hidden">
+        <table className="min-w-full table-auto overflow-scroll">
           <thead className="bg-gray-100 border-b">
             <tr>
               <th className="text-left px-6 py-3 text-gray-600 font-semibold">#</th>

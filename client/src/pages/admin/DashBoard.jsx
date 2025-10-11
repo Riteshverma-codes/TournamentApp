@@ -19,12 +19,12 @@ const DashBoard = () => {
         <Headers />
       </div>
 
-      <div className="flex min-h-screen bg-gray-100 mt-14">
+      <div className="flex min-h-screen bg-gray-100 mt-18 md:mt-14">
         {/* Sidebar */}
-        <div className="w-64">
-          <aside className="w-64 bg-[#0E121B] text-gray-300 flex flex-col fixed h-full">
-            <div className="p-6 text-2xl font-bold text-white border-b border-gray-700">
-              Admin Panel
+        <div className="md:w-64 w-22">
+          <aside className="md:w-64 w-25 bg-[#0E121B] text-gray-300 flex flex-col fixed h-full">
+            <div className="p-2 text-[1.2em] md:p-6 md:text-2xl font-bold text-white border-b border-gray-700">
+              Admin <br />Panel
             </div>
 
             <nav className="flex-1 p-4 space-y-2">
@@ -33,13 +33,13 @@ const DashBoard = () => {
                   <button
                     key={item.name}
                     onClick={() => setActive(item.path)}
-                    className={`flex items-center w-full px-4 py-3 rounded-lg text-left transition-all duration-200 ${active === item.path
+                    className={`flex items-center md:w-full px-4 py-3 rounded-lg text-left transition-all duration-200 ${active === item.path
                       ? "bg-blue-600 text-white"
                       : "hover:bg-gray-800 hover:text-white"
                       }`}
                   >
-                    <span className="text-lg mr-3">{item.icon}</span>
-                    <span className="text-base font-medium">{item.name}</span>
+                    <span className="md:text-lg text-3xl mr-3">{item.icon}</span>
+                    <span className="text-base hidden md:flex font-medium">{item.name}</span>
                   </button>
                 </Link>
               ))}

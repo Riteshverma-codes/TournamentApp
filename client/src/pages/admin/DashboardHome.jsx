@@ -14,7 +14,7 @@ const DashboardHome = () => {
             <h1 className='text-4xl font-semibold text-white'>Overview</h1>
 
             {/* Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-2 gap-8 mt-8 p-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 p-5">
                 {stats.map((item) => (
                     <div
                         key={item.id}

@@ -11,21 +11,21 @@ const FullDetails = () => {
   const room = allroomDetails.find((item) => item._id === id);
   return (
     <>
-      <div className='relative h-[80%] bg-[#171c26a1]'>
-        <div className='w-full h-[76%] overflow-hidden'>
-          <img src="/ff-image.jpeg" alt="free fire image" className='h-full' />
+      <div className='relative h-[60%] md:h-[80%] bg-[#171c26a1]'>
+        <div className='w-full h-[60%] md:h-[76%] overflow-hidden'>
+          <img src="/ff-image.jpeg" alt="free fire image" className='h-full ' />
         </div>
-        <div className='flex w-full justify-between z-30 absolute bottom-6 px-6'>
-          <div className='flex space-x-6 flex-col space-y-3'>
-            <h2 className='text-5xl font-bold mt-7 capitalize'>{room.roomname}</h2>
+        <div className='flex w-full justify-between z-30 absolute md:bottom-6 px-6'>
+          <div className='flex space-x-6 flex-col md:space-y-3 space-y-2'>
+            <h2 className='md:text-5xl text-2xl font-bold mt-7 capitalize'>{room.roomname}</h2>
             <div className='px-5'><li className='font-semibold'>{formatDateTime(room.matchtime)}</li></div>
             <div>
               <span className='rounded-3xl w-14 ml-2 text-center bg-[#16B2CA] py-1 px-2 text-[0.7rem] font-semibold' title='The competition is open for registration.'>Open</span>
               <span className='rounded-3xl w-14 ml-2 text-center text-[#95ACDA] bg-[#2F384C] py-1 px-2 text-[0.7rem] font-semibold' title='This competition was created and is hosted directly by a user'>User-hosted</span>
             </div>
           </div>
-          <div className='flex space-x-4 mt-14'>
-            <Button className="bg-[#16B2CA]  h-[48px] w-[180px] text-[1rem] text-white hover:bg-[#0b92a7] cursor-pointer font-bold">
+          <div className='flex space-x-4 mt-10 md:mt-14'>
+            <Button className="bg-[#16B2CA]  h-[48px] w-[150px] md:w-[180px] text-[1rem] text-white hover:bg-[#0b92a7] cursor-pointer font-bold">
               Join Tournament
             </Button>
           </div>
