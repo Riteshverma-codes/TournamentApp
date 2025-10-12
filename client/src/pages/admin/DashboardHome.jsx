@@ -1,10 +1,13 @@
+import { useAuth } from '@/context/useAuth';
 import React from 'react'
 import { FaUser, FaChartBar, FaRupeeSign } from "react-icons/fa";
 import { MdMeetingRoom } from "react-icons/md";
 
 const DashboardHome = () => {
+     const { user } = useAuth()
+     console.log(user)
     const stats = [
-        { id: 1, icon: <FaUser className="text-3xl text-blue-600" />, label: "Total Users", value: 120 },
+        { id: 1, icon: <FaUser className="text-3xl text-blue-600" />, label: "Total Users", value: user.length },
         { id: 2, icon: <MdMeetingRoom className="text-3xl text-green-600" />, label: "Rooms", value: 48 },
         { id: 3, icon: <FaChartBar className="text-3xl text-purple-600" />, label: "Active Bookings", value: 16 },
         { id: 4, icon: <FaRupeeSign className="text-3xl text-orange-600" />, label: "Revenue", value: "₹500" },
