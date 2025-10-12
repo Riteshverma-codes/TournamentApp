@@ -8,7 +8,6 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token") || null);
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")) || null);
   const [allroomDetails, setRoomDetails] = useState([]);
-  const [allUser, setAlluser] = useState([])
 
 
   // fetch roomDetails here
@@ -63,7 +62,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, user, login, logout, allUser, setAlluser, allroomDetails, setRoomDetails, fetchRoomDetails }}>
+    <AuthContext.Provider value={{ token, user, login, logout, allroomDetails ,setRoomDetails, fetchRoomDetails}}>
       {children}
     </AuthContext.Provider>
   );

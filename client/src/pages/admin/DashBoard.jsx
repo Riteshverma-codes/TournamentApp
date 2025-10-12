@@ -16,7 +16,9 @@ const DashBoard = () => {
   return (
     <>
       <div className="fixed top-0 w-full">
+        <div className="ml-16">
         <Headers />
+        </div>
       </div>
 
       <div className="flex min-h-screen bg-gray-100 mt-18 md:mt-14">
