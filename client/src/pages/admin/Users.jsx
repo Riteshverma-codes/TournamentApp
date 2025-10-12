@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { FaUser, FaTrashAlt } from "react-icons/fa";
 import Serverurl from "@/api/Serverurl";
+import { useAuth } from "@/context/useAuth";
 
 const Users = () => {
   const [users, setUsers] = useState([]);
+  const {setAlluser} = useAuth()
 
   // Fetch all users from backend
   const fetchUsers = async () => {
@@ -13,6 +15,7 @@ const Users = () => {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUsers(res.data.users);
+      setAlluser(res.data.users)
     } catch (error) {
       console.error("Error fetching users:", error);
     }
@@ -29,6 +32,7 @@ const Users = () => {
       });
 
       setUsers(users.filter((user) => user._id !== id));
+      setAlluser(users.filter((user) => user._id !== id));
     } catch (error) {
       console.error("Error deleting user:", error);
     }
