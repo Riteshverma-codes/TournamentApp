@@ -1,8 +1,20 @@
 import React from 'react'
+import "../players/home/home.css"
+import OurStory from './OurStory'
 
 const About = () => {
     return (
-        <div>   <h1 className='text-3xl'>About us</h1></div>
+        <>
+        <div className="mainediv">
+            <video src="/Free-Fire.mp4" autoPlay muted loop></video>
+            <div className='homePage'>
+                <div className="centerDiv">
+                    <h2 className='md:w-[67%] '> We aim to make esports accessible to every gamer. Everyone deserves a fair chance to play and win</h2>
+                </div>
+            </div>
+        </div>
+        <OurStory/>
+        </>
     )
 }
 

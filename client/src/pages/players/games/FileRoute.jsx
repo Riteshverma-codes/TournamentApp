@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { lazy, Suspense, useState } from 'react'
 import Overview from './Overview';
-import Tournament from './Tournament';
+const Tournament = lazy(() => import('./Tournament'));
 import WinTeam from './WinTeam';
 
 const FileRoute = () => {
@@ -25,14 +25,44 @@ const FileRoute = () => {
 
                 {/* content show there */}
                 <div className='mt-7 mb-2'>
-                    {active === "overview" && <Overview onClick={() => setActive("Tournaments")}/>}
-                    {active === "Tournaments" && <Tournament/>}
+                    {active === "overview" && <Overview onClick={() => setActive("Tournaments")} />}
+                    {active === "Tournaments" && (<Suspense fallback={<TournamentSkeleton/>}><Tournament /></Suspense>)}
                     {active === "winteam" && <WinTeam />}
                 </div>
             </div>
-         
+
         </>
     )
 }
 
 export default FileRoute
+
+const TournamentSkeleton = () => {
+  return (
+    <div className="space-y-6 animate-pulse">
+      {[1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="flex bg-[#1a1f2e] rounded-xl p-4 items-center gap-4 shadow-md"
+        >
+          <div className="w-48 h-28 bg-gray-700 rounded-lg"></div>
+
+          <div className="flex-1 space-y-3">
+            <div className="h-3 w-32 bg-gray-700 rounded"></div>
+
+            <div className="h-4 w-1/2 bg-gray-600 rounded"></div>
+
+            <div className="flex items-center gap-4">
+              <div className="h-3 w-12 bg-gray-700 rounded"></div>
+              <div className="h-3 w-10 bg-gray-700 rounded"></div>
+              <div className="h-3 w-12 bg-gray-700 rounded"></div>
+              <div className="h-3 w-16 bg-gray-700 rounded"></div>
+            </div>
+
+            <div className="h-6 w-14 bg-blue-600 rounded-full"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};

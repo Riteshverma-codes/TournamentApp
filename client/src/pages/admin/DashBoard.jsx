@@ -15,8 +15,8 @@ const DashBoard = () => {
 
   return (
     <>
-      <div className="fixed top-0 w-full">
-        <div className="ml-16">
+      <div className="fixed top-0 w-full bg-[#171C26]">
+        <div className="ml-0 md:ml-16">
         <Headers />
         </div>
       </div>
@@ -26,7 +26,7 @@ const DashBoard = () => {
         <div className="md:w-64 w-22">
           <aside className="md:w-64 w-25 bg-[#0E121B] text-gray-300 flex flex-col fixed h-full">
             <div className="p-2 text-[1.2em] md:p-6 md:text-2xl font-bold text-white border-b border-gray-700">
-              Admin <br />Panel
+              Admin <br className="md:hidden flex" />Panel
             </div>
 
             <nav className="flex-1 p-4 space-y-2">

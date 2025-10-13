@@ -1,8 +1,10 @@
 import OVButton from '@/components/OVButton';
+import TournamentSkeleton from '@/components/TournamentSkeleton';
 import { useAuth } from '@/context/useAuth'
 import formatDateTime from '@/lib/FormatDate';
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom';
+const Card = lazy(()=> import('./Card')) ;
 
 const Overview = ({ onClick }) => {
 
@@ -10,10 +12,6 @@ const Overview = ({ onClick }) => {
 
   // full data details
   const singleRoom = allroomDetails.slice(0, 1);
-
-  // top single data
-  const threeRoom = allroomDetails.slice(0, 3)
-
 
   return (
     <div className='p-1'>
@@ -37,25 +35,9 @@ const Overview = ({ onClick }) => {
         ))
       }
 
-      {/* ongoing tournament application */}
-      <div className='w-full flex md:flex-row flex-col gap-9 mt-12'>
-        {
-          threeRoom.map((items) => (
-            <div className='flex flex-col space-y-1 w-[30%]' key={items._id}>
-              <Link to={items._id} >
-                <div className='w-[100%] h-[200px] overflow-hidden'>
-                  <img src={items.bannerURL || "/becomeplayer.png"} alt="free fire tounament banner" className='w-full rounded-lg h-full object-cover hover:scale-105 duration-300' />
-                </div>
-                <div className='w-full'>
-                  <span className=' uppercase text-[#91A7D3] text-[0.8rem] font-bold'>{formatDateTime(items.matchtime)}</span>
-                  <h3 className='font-bold hover:text-[#16B2CA] duration-300'>{items.roomname}</h3>
-                  <span className='text-[#91A7D3] flex justify-between w-50 text-[0.8rem] font-bold'>India <li>{items.playersize}</li> <li>₹ {items.winprice}</li> <li>{items.slots} slots</li></span>
-                </div>
-              </Link>
-            </div>
-          ))
-        }
-      </div>
+      <Suspense fallback={<TournamentSkeleton />}>
+        <Card />
+      </Suspense>
 
       <div className='flex justify-center mt-5' >
         <span onClick={onClick}>

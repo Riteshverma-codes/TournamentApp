@@ -31,14 +31,14 @@ const MobileHeader = () => {
                             <Menu className='text-black' />
                         </Button>
                     </SheetTrigger>
-                    <DropdownMenu >
+                    <DropdownMenu>
                         <SheetContent className="flex flex-col">
                             <SheetHeader className="flex flex-row items-center justify-between mt-2">
                                 <SheetTitle className="hidden"></SheetTitle>
                                 <div className='flex'>
                                     <DropdownMenuTrigger asChild className="mr-7">
                                         <Avatar className="w-10 h-10 cursor-pointer">
-                                            <AvatarImage src={user.photoURL || "https://github.com/shadcn.png"} />
+                                            <AvatarImage src={user.photoURL || "/sigmacat.webp"} />
                                             <AvatarFallback>CN</AvatarFallback>
                                         </Avatar>
                                     </DropdownMenuTrigger>

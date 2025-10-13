@@ -8,13 +8,7 @@ const Tournament = () => {
 
   return (
     <div className='p-1'>
-
-      {/* Filter match */}
-      <div>
-        <h3>filter player size</h3>
-      </div>
-      {/* ongoing tournament application */}
-      <div className='w-full flex flex-col gap-2 mt-12'>
+      <div className='w-full flex flex-col gap-2 mt-1'>
         {
           allroomDetails.map((roomDetails) => (
             <Link to={`${roomDetails._id}`} key={roomDetails._id}>
@@ -32,7 +26,6 @@ const Tournament = () => {
             </Link>
           ))
         }
-
       </div>
     </div>
   )

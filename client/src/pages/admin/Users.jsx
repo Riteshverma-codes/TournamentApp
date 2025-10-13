@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { FaUser, FaTrashAlt } from "react-icons/fa";
 import Serverurl from "@/api/Serverurl";
+import { useAuth } from "@/context/useAuth";
 
 const Users = () => {
   const [users, setUsers] = useState([]);
+  const { setDbUser } = useAuth();
+  setDbUser(users)
 
   // Fetch all users from backend
   const fetchUsers = async () => {
