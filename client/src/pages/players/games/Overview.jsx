@@ -21,7 +21,7 @@ const Overview = ({ onClick }) => {
       {
         singleRoom.map((item) => (
           <Link to={item._id} key={item._id}>
-            <div className='flex space-x-7 items-center'>
+            <div className='space-x-7 items-center md:flex hidden'>
               <div className='w-[50%] h-[60vh] overflow-hidden'>
                 <img src={item.bannerURL || "/becomeplayer.png"} alt="free fire tounament banner" className='w-full rounded-lg h-full object-cover hover:scale-105 duration-300' />
               </div>

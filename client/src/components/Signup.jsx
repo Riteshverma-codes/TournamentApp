@@ -8,8 +8,10 @@ import {
 import Serverurl from '@/api/Serverurl';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/context/useAuth';
 
 const Signup = () => {
+    const { login } = useAuth();
     const navigate = useNavigate()
 
     const [formData, setFormData] = useState({
@@ -47,6 +49,11 @@ const Signup = () => {
                 headers: { "Content-Type": "multipart/form-data" },
             });
             if (response.status == 201) {
+
+                const { jwtToken, user } = response.data;
+                console.log(jwtToken, user)
+                login(jwtToken, user)
+
                 setFormData({
                     username: "",
                     email: "",
@@ -60,7 +67,7 @@ const Signup = () => {
             console.log(error)
         }
     }
- 
+
     return (
         <Dialog>
             <DialogTrigger>

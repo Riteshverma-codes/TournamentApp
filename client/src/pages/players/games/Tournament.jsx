@@ -13,7 +13,7 @@ const Tournament = () => {
           allroomDetails.map((roomDetails) => (
             <Link to={`${roomDetails._id}`} key={roomDetails._id}>
               <div className='flex space-y-1 w-[100%] items-center hover:bg-[#1F2633] p-3 duration-300'>
-                <div className='w-[17%] h-30 overflow-hidden'>
+                <div className='md:w-[17%] md:h-30 overflow-hidden'>
                   <img src={roomDetails.bannerURL || "/becomeplayer.png"} alt="free fire tounament banner" className='w-full rounded-lg object-cover hover:scale-105 duration-300' />
                 </div>
                 <div className='ml-3 space-y-1'>

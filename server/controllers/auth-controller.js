@@ -57,9 +57,12 @@ const register = async (req, res) => {
       { expiresIn: "30d" }
     );
 
+    // create a password into object and delete password
+    const safeUser = user.toObject();
+    delete safeUser.password; 
     // await sendEmail({ email, emailType: "VERIFY", userId: user._id });
 
-    res.status(201).json({ message: "User registered successfully", jwtToken ,user});
+    res.status(201).json({ message: "User registered successfully", jwtToken, user:safeUser });
   } catch (error) {
     console.log("Error in register", error);
     res.status(500).json({ message: "Error in register route" });
@@ -95,9 +98,9 @@ const login = async (req, res) => {
     { expiresIn: "30d" }
   )
 
-   const userWithoutPassword = await User.findOne({ email }).select("-password");
+  const userWithoutPassword = await User.findOne({ email }).select("-password");
 
-  res.status(200).json({ message: "User login successfully", jwtToken ,userExit:userWithoutPassword})
+  res.status(200).json({ message: "User login successfully", jwtToken, userExit: userWithoutPassword })
 };
 
 

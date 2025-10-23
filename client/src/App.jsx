@@ -94,7 +94,7 @@ function App() {
 
   return (
     <>
-      <main>
+      <main className='max-w-[1600px] m-auto'>
         <RouterProvider router={createRouter} />
       </main>
     </>

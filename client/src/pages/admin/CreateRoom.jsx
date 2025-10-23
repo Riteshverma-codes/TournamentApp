@@ -159,10 +159,10 @@ const CreateRoom = () => {
                         "No Image"
                       )}
                     </td>
-                    <td className="p-2 border">{room.roomname}</td>
+                    <td className="p-2 border whitespace-nowrap">{room.roomname}</td>
                     <td className="p-2 border">{room.playersize}</td>
                     <td className="p-2 border">{room.slots}</td>
-                    <td className="p-2 border">{room.matchtime}</td>
+                    <td className="p-2 border whitespace-nowrap">{room.matchtime}</td>
                     <td className="p-2 border">{room.winprice}</td>
                     <td className="p-2 border">
                       <button

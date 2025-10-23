@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export function AppSidebar() {
   return (
-    <div className="fixed top-14 z-50 left-0 h-full w-16 bg-[#0E121B] flex flex-col items-center py-4">
+    <div className="fixed top-14 z-50  h-full w-16 bg-[#0E121B] flex flex-col items-center py-4">
       {/* free fire logo */}
         <div className="relative group flex justify-center">
           <Link to="/" className="p-2 flex items-center justify-center">
