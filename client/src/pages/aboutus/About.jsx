@@ -1,6 +1,7 @@
 import React from 'react'
 import "../players/home/home.css"
 import OurStory from './OurStory'
+import GetStarted from './GetStarted'
 
 const About = () => {
     return (
@@ -14,6 +15,7 @@ const About = () => {
             </div>
         </div>
         <OurStory/>
+        <GetStarted/>
         </>
     )
 }

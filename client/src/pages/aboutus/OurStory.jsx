@@ -11,7 +11,7 @@ const OurStory = () => {
                 <p className=' ml-3'>We’re a small but dedicated team of gamers, tech lovers, and dreamers who believe in the power of esports. Together, we’re working to build a platform that gives every gamer — no matter where they come from — a fair chance to play, compete, and win.</p>
             </div>
             <div className='mt-4 md:flex hidden'>
-                <img src="/girls-stand.png" alt="" />
+                <img src="/girls-stand.png" alt="girls image" />
             </div>
      </div>
     )
