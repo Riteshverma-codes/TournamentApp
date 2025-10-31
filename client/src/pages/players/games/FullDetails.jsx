@@ -16,7 +16,7 @@ const FullDetails = () => {
           {/* blurred background */}
           <img
             src={room.bannerURL || "/ff-image.jpeg"}
-            alt=""
+            alt="ff image "
             className="absolute w-full h-full object-cover blur-lg opacity-40"
           />
           {/* main image */}
@@ -74,7 +74,7 @@ const FullDetails = () => {
         <div className='flex flex-col md:flex-row justify-between'>
           <div className='flex gap-3 mt-4'>
             <Avatar className="w-14 h-14 cursor-pointer">
-              <AvatarImage src={user.photoURL || "https://github.com/shadcn.png"} />
+              <AvatarImage src={room.bannerURL || "https://github.com/shadcn.png"} />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
 

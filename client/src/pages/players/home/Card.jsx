@@ -8,7 +8,7 @@ const Card = () => {
     // full data details
     const threeRoom = allroomDetails.slice(0, 3);
     return (
-        <div className='flex flex-wrap gap-5 mt-7'>
+        <div className='flex flex-wrap gap-5 mt-7 justify-center'>
             {
                 threeRoom.map((item) => (
                     <Link to={`game/${item._id}`} key={item._id}>

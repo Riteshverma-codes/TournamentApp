@@ -8,8 +8,8 @@ body{
 
 /* Scrollbar overall width/height */
 ::-webkit-scrollbar {
-  width: 6px; 
-  height: 8px;
+  width: 4px; 
+  height: 4px;
 }
 
 
