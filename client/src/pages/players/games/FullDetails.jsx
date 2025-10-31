@@ -6,7 +6,7 @@ import formatDateTime from '@/lib/FormatDate'
 
 const FullDetails = () => {
   const { id } = useParams()
-  const { user, allroomDetails } = useAuth();
+  const {allroomDetails } = useAuth();
 
   const room = allroomDetails.find((item) => item._id === id);
   return (
